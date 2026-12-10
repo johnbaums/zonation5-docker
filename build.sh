@@ -15,4 +15,10 @@ docker build \
   "$(cd "$(dirname "$0")" && pwd)"
 
 echo "Built ${TAG} (${PLATFORM})"
-echo "Example: docker run --rm --platform ${PLATFORM} -v \"\$PWD\":/work -w /work ${TAG} -w --mode=ABF settings.z5 out"
+echo "Next:"
+echo "  ./smoke-test.sh"
+if [[ "${VERSION}" == "v3.0" ]]; then
+  echo "  ./run-examples.sh           # official v3.0 manual demos"
+fi
+echo "Or run your own project (see README):"
+echo "  docker run --rm --platform ${PLATFORM} -v \"\$PWD\":/work -w /work ${TAG} -w --mode=ABF settings.z5 out"

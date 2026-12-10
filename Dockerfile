@@ -6,11 +6,15 @@
 # image is linux/amd64.
 #
 # Build:
-#   docker build --platform=linux/amd64 -t zonation5:3.0 .
 #   ./build.sh
+#   docker build --platform=linux/amd64 -t zonation5:3.0 .
 #
-# Run (CLI):
-#   docker run --rm --platform=linux/amd64 -v "$PWD":/work -w /work zonation5:3.0 -w --mode=ABF settings.z5 outdir
+# Verify:
+#   ./smoke-test.sh
+#   ./run-examples.sh          # v3.0 manual demos
+#
+# Run your own project (CLI):
+#   docker run --rm --platform=linux/amd64 -v "$PWD":/work -w /work zonation5:3.0 -w --mode=ABF settings.z5 out
 
 ARG ZONATION5_VERSION=v3.0
 
