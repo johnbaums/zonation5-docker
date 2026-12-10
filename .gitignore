@@ -2,5 +2,6 @@
 *.sif
 *.tar
 *.tar.gz
+.cache/
 examples/smoke/
 out/
