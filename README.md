@@ -69,6 +69,51 @@ Feature list format (`examples/feature_list.txt`):
 
 Raster paths in the feature list are relative to the working directory inside the container.
 
+## Your own project
+
+A minimal run needs three things (same pattern as official example `1_w`):
+
+1. **Aligned GeoTIFF feature layers** — same CRS, extent, and resolution; values should mean “more is better to retain” (use negative weights if the opposite).
+2. **`feature_list.txt`** — weight and path per layer.
+3. **`settings.z5`** — one line pointing at that list: `feature list file = feature_list.txt`.
+
+Suggested layout:
+
+```text
+my_run/
+  settings.z5
+  feature_list.txt
+  features/
+    sp1.tif
+    sp2.tif
+  out/                 # created by z5
+```
+
+Example `feature_list.txt`:
+
+```text
+"weight" "filename"
+1.0 features/sp1.tif
+2.0 features/sp2.tif
+```
+
+Weights scale how strongly each feature influences the ranking (higher = more influence; negative weights reverse the direction). They are used only when you pass `-w` on the command line.
+
+Run from `my_run/`:
+
+```bash
+docker run --rm --platform=linux/amd64 \
+  -v "$PWD":/work -w /work \
+  zonation5:3.0 \
+  -w --mode=ABF settings.z5 out
+```
+
+- Omit `-w` if every feature should be treated equally regardless of the weight column.
+- Common modes: `ABF` (high average representation) and `CAZMAX` (core areas / single-feature irreplaceability).
+- Main outputs: `out/rankmap.tif`, `out/feature_curves.csv`, `out/features_info.csv`, `out/analysis.log`.
+
+Optional masks, costs, connectivity, condition, and retention are configured in richer `.z5` files — see the official manual examples (`./run-examples.sh`) and the [Zonation 5 manual](https://github.com/zonationteam/Zonation5/releases).
+
 ## Smoke test
 
 Builds tiny synthetic GeoTIFF + world-file fixtures and runs an ABF analysis:
