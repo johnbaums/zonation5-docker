@@ -1,0 +1,3 @@
+"weight" "filename"
+1.0 feature_a.tif
+1.0 feature_b.tif

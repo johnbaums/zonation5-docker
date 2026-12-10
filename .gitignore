@@ -1,0 +1,6 @@
+.DS_Store
+*.sif
+*.tar
+*.tar.gz
+examples/smoke/
+out/
